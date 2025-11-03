@@ -1,8 +1,9 @@
 const express = require('express');
 const app = express();
+const debug = require('debug')("development:port")
 
 const dotenv = require('dotenv');
-dotenv.config()
+dotenv.config({ quiet: true })
 const path = require('path');
 const port = process.env.PORT;
 const cookieParser = require('cookie-parser')
@@ -25,5 +26,5 @@ app.use("/users" , usersRoute);
 
 
 app.listen(port, (req, res) => {
-  console.log(`your server is running in the port ${port}`)
+  debug(`your server is running in the port ${port}`)
 })
